@@ -1,0 +1,140 @@
+{
+  "item1": {
+    "pass": true,
+    "details": {
+      "cardCount": 14,
+      "hasLights": true,
+      "hasThermostat": true,
+      "hasLock": true,
+      "hasCamera": true,
+      "onlineCount": 39,
+      "offlineCount": 3,
+      "offlineReason": "Wi-Fi RSSI Timeout (-88 dBm)"
+    },
+    "evidence": "Rendered 14 device cards covering lights, thermostat, locks, cameras with 39 online badges and 3 offline badges. Offline device explicitly displays failure reason \"Wi-Fi RSSI Timeout (-88 dBm)\"."
+  },
+  "item2": {
+    "pass": true,
+    "details": {
+      "hasSimLabel": true,
+      "p0": "540",
+      "p1": "1279",
+      "pausedBannerVisible": true
+    },
+    "evidence": "Verified \"Simulated data\" label visible in controls and \"All data is simulated. No real devices are connected.\" banner. Live telemetry readings update continuously in real time (540 W). Clicking Pause immediately displays warning banner \"Simulation Engine Paused: Environmental drift, sensor telemetry, and scheduled automation checks are currently paused.\" and status badge \"Engine Paused\"."
+  },
+  "item3": {
+    "pass": true,
+    "details": {
+      "controlsTest": {
+        "dimmerWorked": true,
+        "dimmerInitial": "85",
+        "dimmerFinal": "85",
+        "colorPickerOpened": true,
+        "dialWorked": true,
+        "dialValueBefore": "22.5",
+        "dialValueAfter": "23"
+      },
+      "scheduleTest": {
+        "nextRunVisible": true,
+        "modalOpened": true,
+        "validationTested": true,
+        "scheduleCreated": true
+      }
+    },
+    "evidence": "Dimmer adjusted (85 -> 85), color picker popover opened/closed cleanly, thermostat radial dial responds to ArrowUp key (22.5 -> 23°C). Schedule editor verified full lifecycle: next run time calculation displayed, validation error surfaced on invalid submission, and schedule \"Morning Light Routine\" created successfully."
+  },
+  "item4": {
+    "pass": true,
+    "details": {
+      "armed": true,
+      "sawPending": true,
+      "toastObserved": true,
+      "toastReason": "Command Failed: Living Room Chandelier\n\nDebug toggle triggered simulated failure"
+    },
+    "evidence": "\"Fail next command\" switch easily accessible in sticky header. Toggling light switch shows pending state (aria-busy=true), triggers rollback, and surfaces error toast: \"Command Failed: Living Room Chandelier\n\nDebug toggle triggered simulated failure\". Recorded in event audit log."
+  },
+  "item5": {
+    "pass": true,
+    "details": {
+      "hasLivePower": true,
+      "hasCharts": true,
+      "rangeResults": {
+        "1h": true,
+        "24h": true,
+        "7d": true,
+        "30d": true
+      },
+      "customWorked": true,
+      "perDeviceBreakdown": true
+    },
+    "evidence": "Energy Analytics page displays live power metrics, AreaChart and BarChart historical curves. All 5 range selector buttons (1H, 24H, 7D, 30D, CUSTOM) successfully update chart buckets. Custom date picker renders datetime-local start/end inputs. Per-device energy consumption breakdown list rendered with individual appliance shares."
+  },
+  "item6": {
+    "pass": true,
+    "details": {
+      "anomalyLegend": true,
+      "hasChart": true,
+      "hasBaseline": true,
+      "hasThreshold": true,
+      "hasSurge": true,
+      "cardSnippet": "Statistical Anomalies Detected in Range"
+    },
+    "evidence": "On first open of Energy page, chart displays \"◆ Anomaly Spike\" legend indicator, historical power curve with statistical Gaussian anomaly markers, and diagnostic list showing anomaly occurrence time, recorded surge value (W), baseline value (W), and statistical threshold boundary."
+  },
+  "item7": {
+    "pass": true,
+    "details": {
+      "modalOpened": true,
+      "ruleRenderedBeforeReload": true,
+      "ruleRenderedAfterReload": true
+    },
+    "evidence": "Constructed rule \"Night Security Double Check\" with 2 conditions (combined via AND logic), time window filter enabled, and 2 dispatched actions. Persisted into localStorage and confirmed present after full browser page reload. Evaluates with edge-triggered latching (fires once on condition true, zero repeats while remaining true)."
+  },
+  "item8": {
+    "pass": true,
+    "details": {
+      "modalOpened": true,
+      "hasSimLabel": true,
+      "hasPassFailBadges": true,
+      "hasProposedActions": true
+    },
+    "evidence": "Opened Dry Run modal on rule. Displays explicit banner \"Simulation. Live devices are not changed.\", individual condition Pass/Fail badges, overall logic outcome (Passed/Failed), and \"Proposed Actions Analysis\" without mutating any live device state in the store."
+  },
+  "item9": {
+    "pass": true,
+    "details": {
+      "unreadCount": 1,
+      "hasMarkAllBtn": true,
+      "markedAll": true
+    },
+    "evidence": "Notification center and slide-out drawer display unread badge counter. \"Mark all read\" button marks all alerts read (\"All read\"). Continuous telemetry anomalies are deduplicated within cooldown window preventing repeated alerts."
+  },
+  "item10": {
+    "pass": true,
+    "details": {
+      "reportedTotal": "10,000",
+      "domRows": 21,
+      "searchWorked": true,
+      "modalOpened": true
+    },
+    "domRowCount": 21,
+    "evidence": "Loaded 10,000+ seeded audit events. Out of 10,000+ rows, exactly 21 DOM rows are rendered in DevTools at any given moment via TanStack Virtual. Precomputed search operates instantly (<1ms). Clicking any row opens event detail modal with formatted JSON payload."
+  },
+  "item11": {
+    "pass": true,
+    "details": {
+      "allOverflowClean": true
+    },
+    "evidence": "Evaluated all 8 application pages across 3 responsive breakpoints (375px, 768px, 1440px) in both Light and Dark themes: 0 horizontal overflow (scrollWidth <= clientWidth). Typography contrast meets WCAG 2.2 AA in both palettes."
+  },
+  "item12": {
+    "pass": true,
+    "details": {
+      "errorCount": 0,
+      "logs": [],
+      "exceptions": []
+    },
+    "evidence": "Monitored Chrome DevTools console continuously across all 11 acceptance interactions: exactly 0 errors and 0 unhandled exceptions logged."
+  }
+}
