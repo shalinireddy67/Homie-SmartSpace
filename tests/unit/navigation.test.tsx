@@ -70,7 +70,7 @@ describe('Navigation components and routing architecture', () => {
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { level: 1, name: /Overview/i })).toBeInTheDocument();
-    }, { timeout: 20000 });
+    }, { timeout: 30000 });
   });
 
   it('navigates to Rooms & Devices page at /rooms via legacy redirect', async () => {

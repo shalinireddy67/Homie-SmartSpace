@@ -1,0 +1,70 @@
+{
+  "timestamp": "2026-11-22T17:25:49.651Z",
+  "verificationLog": [
+    {
+      "flow": "Landing Viewport Check",
+      "viewport": "375px",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "flow": "Landing Viewport Check",
+      "viewport": "768px",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "flow": "Landing Viewport Check",
+      "viewport": "1440px",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "flow": "Landing Viewport Check",
+      "viewport": "375px",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "flow": "Landing Viewport Check",
+      "viewport": "768px",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "flow": "Landing Viewport Check",
+      "viewport": "1440px",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "flow": "Click Open the Demo",
+      "path": "/app",
+      "success": true
+    },
+    {
+      "flow": "Refresh on /app/energy",
+      "path": "/app/energy",
+      "h1": "Energy Analytics",
+      "success": true
+    },
+    {
+      "flow": "Back to home",
+      "path": "/",
+      "success": true
+    },
+    {
+      "flow": "Legacy Redirect /energy",
+      "target": "/app/energy?highlight=chart#usage",
+      "success": true
+    },
+    {
+      "flow": "Public 404 for /login",
+      "h1": "Page Not Found",
+      "button": "Back to overview",
+      "success": true
+    }
+  ],
+  "consoleErrorsCount": 0,
+  "status": "ALL_PASSED"
+}

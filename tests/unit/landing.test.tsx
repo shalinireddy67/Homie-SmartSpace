@@ -32,24 +32,39 @@ describe('LandingPage Component', () => {
     expect(document.getElementById('faq')).not.toBeNull();
   });
 
-  it('renders the 8 actual dashboard feature items', () => {
+  it('renders the 5 core screenshot feature sections with lazy loading and dimensions', () => {
     renderLanding();
 
-    expect(screen.getByText('Room-Based Controls')).toBeInTheDocument();
-    expect(screen.getByText('Live Telemetry Loop')).toBeInTheDocument();
-    expect(screen.getByText('Dial & Light Controls')).toBeInTheDocument();
-    expect(screen.getByText('Energy & Anomaly Graphs')).toBeInTheDocument();
-    expect(screen.getByText('Dry-Run Automations')).toBeInTheDocument();
-    expect(screen.getByText('Prioritized Notification Hub')).toBeInTheDocument();
-    expect(screen.getByText('10,000+ Event Audit Log')).toBeInTheDocument();
-    expect(screen.getByText('WCAG AA Themes')).toBeInTheDocument();
+    expect(screen.getByText('Rooms & Devices')).toBeInTheDocument();
+    expect(screen.getByText('Interactive Controls')).toBeInTheDocument();
+    expect(screen.getByText('Energy Analytics')).toBeInTheDocument();
+    expect(screen.getByText('Automations & Schedules')).toBeInTheDocument();
+    expect(screen.getByText('History & Alerts')).toBeInTheDocument();
+
+    const imgs = screen.getAllByRole('img');
+    // At least 6 images: 1 hero preview + 5 feature screenshots
+    expect(imgs.length).toBeGreaterThanOrEqual(6);
+    imgs.forEach((img) => {
+      expect(img.getAttribute('loading')).toBe('lazy');
+      expect(img.getAttribute('width')).toBe('1440');
+      expect(img.getAttribute('height')).toBe('900');
+    });
   });
 
-  it('renders accessible FAQ details/summary elements', () => {
+  it('renders accessible FAQ details/summary elements with exact required disclosures', () => {
     renderLanding();
 
-    const questions = screen.getAllByText(/What is Homie SmartSpace\?|Do I need real smart home hardware/i);
-    expect(questions.length).toBeGreaterThan(0);
+    expect(screen.getByText('What is Homie SmartSpace?')).toBeInTheDocument();
+    expect(screen.getByText('Does it control real devices?')).toBeInTheDocument();
+    expect(screen.getByText('Do I need an account?')).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Not yet. This version runs on sample home data so you can try every control. Connecting real hardware is not part of this build.'
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('No. Open the demo and everything works in your browser.')
+    ).toBeInTheDocument();
   });
 
   it('renders the product preview screenshot with lazy loading and dimensions', () => {

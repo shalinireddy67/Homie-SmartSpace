@@ -8,16 +8,95 @@ import {
   Moon,
   ArrowRight,
   Shield,
-  Zap,
-  Sliders,
-  Activity,
-  Bell,
-  Clock,
   ExternalLink,
   ChevronUp,
   Menu,
   X,
 } from 'lucide-react';
+
+interface FeatureSection {
+  badge: string;
+  title: string;
+  sentences: string[];
+  screenshotLightWebp: string;
+  screenshotDarkWebp: string;
+  screenshotLightPng: string;
+  screenshotDarkPng: string;
+  altText: string;
+}
+
+const FEATURE_SECTIONS: FeatureSection[] = [
+  {
+    badge: 'Rooms & Devices',
+    title: 'Organize appliances by household living zones',
+    sentences: [
+      'Group smart devices across living rooms, bedrooms, kitchens, and patios with clear visual hierarchy.',
+      'Filter by category or search instantly to monitor power draw and online connection health.',
+      'Diagnostic indicators explain offline devices without vague warning symbols.',
+    ],
+    screenshotLightWebp: '/screenshots/rooms-1440-light.webp',
+    screenshotDarkWebp: '/screenshots/rooms-1440-dark.webp',
+    screenshotLightPng: '/screenshots/rooms-1440-light.png',
+    screenshotDarkPng: '/screenshots/rooms-1440-dark.png',
+    altText: 'Rooms and devices management view displaying organized household rooms and live device cards',
+  },
+  {
+    badge: 'Interactive Controls',
+    title: 'Responsive dials, sliders, and toggle switches',
+    sentences: [
+      'Adjust thermostat target temperatures, dim living room lighting fixtures, and toggle smart door locks with immediate visual feedback.',
+      'Every control updates its target state instantly while simulating real-world confirmation latency.',
+      'If simulated network delivery fails, controls roll back cleanly with a clear status notice.',
+    ],
+    screenshotLightWebp: '/screenshots/controls-1440-light.webp',
+    screenshotDarkWebp: '/screenshots/controls-1440-dark.webp',
+    screenshotLightPng: '/screenshots/controls-1440-light.png',
+    screenshotDarkPng: '/screenshots/controls-1440-dark.png',
+    altText: 'Interactive smart home controls dashboard showcasing thermostat arc dial and device sliders',
+  },
+  {
+    badge: 'Energy Analytics',
+    title: 'Track power consumption and identify spikes',
+    sentences: [
+      'Monitor instantaneous wattage and cumulative energy demand across hourly, daily, and weekly timeframes.',
+      'Built-in statistical analysis highlights abnormal power surges and unexpected consumption spikes with detailed markers.',
+      'An accessible tabular view is available for screen readers and keyboard users.',
+    ],
+    screenshotLightWebp: '/screenshots/energy-1440-light.webp',
+    screenshotDarkWebp: '/screenshots/energy-1440-dark.webp',
+    screenshotLightPng: '/screenshots/energy-1440-light.png',
+    screenshotDarkPng: '/screenshots/energy-1440-dark.png',
+    altText: 'Energy analytics graphs displaying power draw curves, cumulative consumption, and anomaly highlights',
+  },
+  {
+    badge: 'Automations & Schedules',
+    title: 'Construct multi-condition rules with dry-run verification',
+    sentences: [
+      'Build custom triggers using natural sentences with combined time, motion, and sensor conditions.',
+      'Test rules safely in an isolated dry-run sandbox that deep-freezes telemetry to verify actions without touching live devices.',
+      'Inspect scheduled timers to see exact execution timestamps and past run outcomes.',
+    ],
+    screenshotLightWebp: '/screenshots/automations-1440-light.webp',
+    screenshotDarkWebp: '/screenshots/automations-1440-dark.webp',
+    screenshotLightPng: '/screenshots/automations-1440-light.png',
+    screenshotDarkPng: '/screenshots/automations-1440-dark.png',
+    altText: 'Automation builder interface featuring condition builder modal and dry-run evaluation engine',
+  },
+  {
+    badge: 'History & Alerts',
+    title: 'Audit 10,000+ events and receive prioritized notices',
+    sentences: [
+      'Browse a virtualized 10,000-event audit log with sub-millisecond filtering across severity levels and event types.',
+      'A slide-out notification drawer organizes incoming security notices and device alerts into today, yesterday, and older groups.',
+      'Every event can be inspected in detail with full JSON telemetry payloads.',
+    ],
+    screenshotLightWebp: '/screenshots/history-1440-light.webp',
+    screenshotDarkWebp: '/screenshots/history-1440-dark.webp',
+    screenshotLightPng: '/screenshots/history-1440-light.png',
+    screenshotDarkPng: '/screenshots/history-1440-dark.png',
+    altText: 'Event history table displaying virtualized telemetry log rows and notification drawer drawer',
+  },
+];
 
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
@@ -184,7 +263,7 @@ export const LandingPage: React.FC = () => {
             </a>
           </div>
 
-          {/* Disclosure 1: Under Hero Buttons */}
+          {/* Hero Note (Exact wording once) */}
           <div className="flex items-center justify-center gap-2 text-xs text-text-muted pt-1">
             <span>The demo runs on sample home data, no hardware needed.</span>
           </div>
@@ -194,125 +273,101 @@ export const LandingPage: React.FC = () => {
         <section className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto pb-16 sm:pb-24">
           <div className="rounded-xl border border-border-subtle bg-surface-card p-2 sm:p-3">
             <div className="relative rounded-lg overflow-hidden border border-border-subtle bg-surface aspect-[16/10]">
-              <img
-                src={
-                  theme === 'dark'
-                    ? '/screenshots/overview-1440-dark.png'
-                    : '/screenshots/overview-1440-light.png'
-                }
-                alt="Homie SmartSpace Dashboard Overview showing device status cards, energy telemetry, and environment gauges"
-                loading="lazy"
-                width={1440}
-                height={900}
-                className="w-full h-full object-cover object-top"
-              />
+              <picture>
+                <source
+                  srcSet={
+                    theme === 'dark'
+                      ? '/screenshots/overview-1440-dark.webp'
+                      : '/screenshots/overview-1440-light.webp'
+                  }
+                  type="image/webp"
+                />
+                <img
+                  src={
+                    theme === 'dark'
+                      ? '/screenshots/overview-1440-dark.png'
+                      : '/screenshots/overview-1440-light.png'
+                  }
+                  alt="Homie SmartSpace Dashboard Overview showing device status cards, energy telemetry, and environment gauges"
+                  loading="lazy"
+                  width={1440}
+                  height={900}
+                  className="w-full h-full object-cover object-top"
+                />
+              </picture>
             </div>
           </div>
         </section>
 
-        {/* Features Grid */}
+        {/* Five Screenshot Feature Sections (Alternating Left & Right) */}
         <section
           id="features"
           className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-border-subtle"
         >
-          <div className="text-center space-y-3 max-w-2xl mx-auto mb-12 sm:mb-16">
+          <div className="text-center space-y-3 max-w-2xl mx-auto mb-16 sm:mb-20">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-text">
               Engineered for Complete IoT Clarity
             </h2>
             <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
-              Every card, dial, chart, and alert operates against a deterministic simulation
-              loop designed for responsiveness and zero latency.
+              Explore the five core feature modules designed for responsive smart home control and real-time telemetry observation.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {/* Feature 1 */}
-            <div className="p-5 rounded-lg border border-border-subtle bg-surface space-y-3">
-              <div className="w-9 h-9 rounded-md bg-surface-elevated text-accent flex items-center justify-center border border-border-subtle">
-                <Home className="w-4 h-4" aria-hidden="true" />
-              </div>
-              <h3 className="font-semibold text-sm text-text">Room-Based Controls</h3>
-              <p className="text-xs text-text-muted leading-relaxed">
-                Group devices across 5 distinct household zones: living room, master bedroom, culinary kitchen, bath, and outdoor patio.
-              </p>
-            </div>
+          <div className="space-y-16 sm:space-y-24">
+            {FEATURE_SECTIONS.map((section, index) => {
+              const isEven = index % 2 === 1;
+              return (
+                <div
+                  key={section.badge}
+                  className={`flex flex-col ${
+                    isEven ? 'lg:flex-row-reverse' : 'lg:flex-row'
+                  } items-center gap-8 lg:gap-12`}
+                >
+                  {/* Screenshot Container */}
+                  <div className="flex-1 w-full rounded-xl border border-border-subtle bg-surface-card p-2 sm:p-3">
+                    <div className="relative rounded-lg overflow-hidden border border-border-subtle bg-surface aspect-[16/10]">
+                      <picture>
+                        <source
+                          srcSet={
+                            theme === 'dark'
+                              ? section.screenshotDarkWebp
+                              : section.screenshotLightWebp
+                          }
+                          type="image/webp"
+                        />
+                        <img
+                          src={
+                            theme === 'dark'
+                              ? section.screenshotDarkPng
+                              : section.screenshotLightPng
+                          }
+                          alt={section.altText}
+                          loading="lazy"
+                          width={1440}
+                          height={900}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </picture>
+                    </div>
+                  </div>
 
-            {/* Feature 2 */}
-            <div className="p-5 rounded-lg border border-border-subtle bg-surface space-y-3">
-              <div className="w-9 h-9 rounded-md bg-surface-elevated text-accent flex items-center justify-center border border-border-subtle">
-                <Activity className="w-4 h-4" aria-hidden="true" />
-              </div>
-              <h3 className="font-semibold text-sm text-text">Live Telemetry Loop</h3>
-              <p className="text-xs text-text-muted leading-relaxed">
-                Deterministic virtual clock drives live power readings, temperature curves, and simulated online/offline transitions.
-              </p>
-            </div>
-
-            {/* Feature 3 */}
-            <div className="p-5 rounded-lg border border-border-subtle bg-surface space-y-3">
-              <div className="w-9 h-9 rounded-md bg-surface-elevated text-accent flex items-center justify-center border border-border-subtle">
-                <Sliders className="w-4 h-4" aria-hidden="true" />
-              </div>
-              <h3 className="font-semibold text-sm text-text">Dial & Light Controls</h3>
-              <p className="text-xs text-text-muted leading-relaxed">
-                Smooth radial thermostat arc dial and fine-grained brightness and hue adjustments backed by optimistic updates.
-              </p>
-            </div>
-
-            {/* Feature 4 */}
-            <div className="p-5 rounded-lg border border-border-subtle bg-surface space-y-3">
-              <div className="w-9 h-9 rounded-md bg-surface-elevated text-accent flex items-center justify-center border border-border-subtle">
-                <Zap className="w-4 h-4" aria-hidden="true" />
-              </div>
-              <h3 className="font-semibold text-sm text-text">Energy & Anomaly Graphs</h3>
-              <p className="text-xs text-text-muted leading-relaxed">
-                Historical wattage analysis with flexible range filters (1h to 30d), room cost breakdowns, and surge detection.
-              </p>
-            </div>
-
-            {/* Feature 5 */}
-            <div className="p-5 rounded-lg border border-border-subtle bg-surface space-y-3">
-              <div className="w-9 h-9 rounded-md bg-surface-elevated text-accent flex items-center justify-center border border-border-subtle">
-                <Sliders className="w-4 h-4" aria-hidden="true" />
-              </div>
-              <h3 className="font-semibold text-sm text-text">Dry-Run Automations</h3>
-              <p className="text-xs text-text-muted leading-relaxed">
-                Build triggers with conditions and actions. Test new automation routines with an isolated dry-run simulator.
-              </p>
-            </div>
-
-            {/* Feature 6 */}
-            <div className="p-5 rounded-lg border border-border-subtle bg-surface space-y-3">
-              <div className="w-9 h-9 rounded-md bg-surface-elevated text-accent flex items-center justify-center border border-border-subtle">
-                <Bell className="w-4 h-4" aria-hidden="true" />
-              </div>
-              <h3 className="font-semibold text-sm text-text">Prioritized Notification Hub</h3>
-              <p className="text-xs text-text-muted leading-relaxed">
-                Cooldown throttling, deduplication keys, category filters, and direct deep links to affected rooms and devices.
-              </p>
-            </div>
-
-            {/* Feature 7 */}
-            <div className="p-5 rounded-lg border border-border-subtle bg-surface space-y-3">
-              <div className="w-9 h-9 rounded-md bg-surface-elevated text-accent flex items-center justify-center border border-border-subtle">
-                <Clock className="w-4 h-4" aria-hidden="true" />
-              </div>
-              <h3 className="font-semibold text-sm text-text">10,000+ Event Audit Log</h3>
-              <p className="text-xs text-text-muted leading-relaxed">
-                TanStack-virtualized event log maintaining 60 FPS scrolling with sub-millisecond full-text and category search.
-              </p>
-            </div>
-
-            {/* Feature 8 */}
-            <div className="p-5 rounded-lg border border-border-subtle bg-surface space-y-3">
-              <div className="w-9 h-9 rounded-md bg-surface-elevated text-accent flex items-center justify-center border border-border-subtle">
-                <Moon className="w-4 h-4" aria-hidden="true" />
-              </div>
-              <h3 className="font-semibold text-sm text-text">WCAG AA Themes</h3>
-              <p className="text-xs text-text-muted leading-relaxed">
-                Hand-tuned 60-30-10 palette exceeding WCAG 2.2 AA contrast standards in both dark and light presentation modes.
-              </p>
-            </div>
+                  {/* Descriptive Text (2 or 3 plain sentences) */}
+                  <div className="flex-1 space-y-3">
+                    <span className="inline-block text-xs font-semibold uppercase tracking-wider text-accent px-2.5 py-1 rounded bg-accent-subtle/40 border border-accent/20">
+                      {section.badge}
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-text">
+                      {section.title}
+                    </h3>
+                    <div className="space-y-2 text-xs sm:text-sm text-text-muted leading-relaxed">
+                      {section.sentences.map((sentence, sIdx) => (
+                        <p key={sIdx}>{sentence}</p>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
 
@@ -326,7 +381,7 @@ export const LandingPage: React.FC = () => {
               How the Simulation Works
             </h2>
             <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
-              Everything runs locally in your browser with zero server setup or account friction.
+              Everything runs locally in your browser with zero server setup or friction.
             </p>
           </div>
 
@@ -337,7 +392,7 @@ export const LandingPage: React.FC = () => {
               </div>
               <h3 className="font-semibold text-sm text-text">Launch the Demo</h3>
               <p className="text-xs text-text-muted leading-relaxed">
-                Start instantly with a single click. No credit card, no sign-up form, and no external API keys required.
+                Start instantly with a single click. No credit card, no registration, and no external API keys required.
               </p>
             </div>
 
@@ -347,7 +402,7 @@ export const LandingPage: React.FC = () => {
               </div>
               <h3 className="font-semibold text-sm text-text">Control & Automate</h3>
               <p className="text-xs text-text-muted leading-relaxed">
-                Toggle lighting fixtures, adjust thermostat targets, and simulate dry-run automations with optimistic feedback.
+                Toggle lighting fixtures, adjust thermostat targets, and test dry-run automations with optimistic feedback.
               </p>
             </div>
 
@@ -373,11 +428,11 @@ export const LandingPage: React.FC = () => {
               Frequently Asked Questions
             </h2>
             <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
-              Clear answers regarding application capabilities, data persistence, and device simulation.
+              Clear answers regarding hardware compatibility, simulation mechanics, and data storage.
             </p>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             <details className="group rounded-lg border border-border-subtle bg-surface p-5 transition-colors [&_summary::-webkit-details-marker]:hidden">
               <summary className="flex cursor-pointer items-center justify-between font-semibold text-sm text-text focus-ring rounded-md">
                 <span>What is Homie SmartSpace?</span>
@@ -386,16 +441,29 @@ export const LandingPage: React.FC = () => {
                 </span>
               </summary>
               <p className="mt-3 text-xs text-text-muted leading-relaxed border-t border-border-subtle/60 pt-3">
-                Homie SmartSpace is an interactive smart home and IoT control dashboard built with React, TypeScript,
+                Homie SmartSpace is a modern smart home and IoT control dashboard built with React, TypeScript,
                 and Tailwind CSS. It demonstrates real-time telemetry processing, deterministic state transitions,
-                and optimistic device operations entirely on the client side.
+                responsive device controls, and energy analytics entirely in the browser.
               </p>
             </details>
 
-            {/* Disclosure 2: FAQ Answer about hardware */}
+            {/* Exact Required FAQ 1 */}
             <details className="group rounded-lg border border-border-subtle bg-surface p-5 transition-colors [&_summary::-webkit-details-marker]:hidden">
               <summary className="flex cursor-pointer items-center justify-between font-semibold text-sm text-text focus-ring rounded-md">
-                <span>Do I need real smart home hardware to use the demo?</span>
+                <span>Does it control real devices?</span>
+                <span className="ml-4 shrink-0 text-text-muted transition-transform group-open:rotate-180">
+                  <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </summary>
+              <p className="mt-3 text-xs text-text-muted leading-relaxed border-t border-border-subtle/60 pt-3">
+                Not yet. This version runs on sample home data so you can try every control. Connecting real hardware is not part of this build.
+              </p>
+            </details>
+
+            {/* Exact Required FAQ 2 */}
+            <details className="group rounded-lg border border-border-subtle bg-surface p-5 transition-colors [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer items-center justify-between font-semibold text-sm text-text focus-ring rounded-md">
+                <span>Do I need an account?</span>
                 <span className="ml-4 shrink-0 text-text-muted transition-transform group-open:rotate-180">
                   <ChevronUp className="h-4 w-4" aria-hidden="true" />
                 </span>
@@ -468,13 +536,13 @@ export const LandingPage: React.FC = () => {
       {/* Footer */}
       <footer className="border-t border-border-subtle bg-surface py-10 px-4 sm:px-6 lg:px-8 transition-colors">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-text-muted">
-          {/* Brand & Disclosure 3 */}
+          {/* Brand & Distinct Footer Disclosure Line */}
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
             <span className="font-semibold text-text">{APP_NAME}</span>
             <span className="hidden sm:inline text-border-subtle">•</span>
             <span>{APP_TAGLINE}</span>
             <span className="hidden sm:inline text-border-subtle">•</span>
-            <span className="text-[11px]">The demo runs on sample home data, no hardware needed.</span>
+            <span className="text-[11px]">Homie SmartSpace is a sample-data smart home dashboard.</span>
           </div>
 
           {/* Links & Back to top */}
