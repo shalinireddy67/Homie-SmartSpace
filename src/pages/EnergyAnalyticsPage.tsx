@@ -7,7 +7,7 @@ import type { EnergyTimeRange } from '@/types';
 import { Card } from '@/components/common/Card';
 import { Badge } from '@/components/common/Badge';
 import {
-  AreaChart,
+  ComposedChart,
   Area,
   BarChart,
   Bar,
@@ -143,7 +143,7 @@ export const EnergyAnalyticsPage: React.FC<EnergyAnalyticsPageProps> = ({ render
 
     const series = aggregated.buckets.map((b) => ({
       timestamp: b.timestamp,
-      value: b.averageWatts,
+      value: b.peakWatts,
     }));
 
     return detectAnomalies(series, {
@@ -470,7 +470,7 @@ export const EnergyAnalyticsPage: React.FC<EnergyAnalyticsPageProps> = ({ render
         ) : (
           <div className="h-72 min-h-[280px] w-full mt-4">
             <ResponsiveContainer width="100%" height="100%" minHeight={280}>
-              <AreaChart data={chartData} margin={{ top: 24, right: 16, left: 16, bottom: 20 }}>
+              <ComposedChart data={chartData} margin={{ top: 24, right: 16, left: 16, bottom: 20 }}>
                 <defs>
                   <linearGradient id="energyPowerGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor={colors.accent} stopOpacity={0.35} />
@@ -628,7 +628,7 @@ export const EnergyAnalyticsPage: React.FC<EnergyAnalyticsPageProps> = ({ render
                   }}
                   isAnimationActive={false}
                 />
-              </AreaChart>
+              </ComposedChart>
             </ResponsiveContainer>
           </div>
         )}

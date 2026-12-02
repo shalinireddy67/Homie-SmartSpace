@@ -6,6 +6,7 @@ import { useStore } from '@/store';
 import { OverviewPage } from '@/pages/OverviewPage';
 import { EnergyAnalyticsPage } from '@/pages/EnergyAnalyticsPage';
 import { SimulationEngine } from '@/engine/simulation';
+import { generateDemoEnergyHistory } from '@/engine/energy';
 import { PRNG } from '@/utils/prng';
 import type { LightDevice, Rule } from '@/types';
 
@@ -180,7 +181,19 @@ describe('Overview & Energy Analytics Integration', () => {
       expect(within(roomCard).getByText(/Total:/i)).toBeInTheDocument();
     });
 
-    it('renders anomaly in legend, anomaly list, and stat card', () => {
+    it('renders anomaly in legend, anomaly list, and stat card on default 24h range', () => {
+      const state = useStore.getState();
+      const now = state.virtualTime;
+      const demo = generateDemoEnergyHistory(
+        state.seed + 77,
+        now - 24 * 3600 * 1000 + 60 * 1000,
+        now,
+        60 * 1000,
+        state.devices,
+        state.rooms
+      );
+      state.setDemoHistory(demo);
+
       render(<EnergyAnalyticsPage />);
 
       // Legend shows anomaly
@@ -188,6 +201,11 @@ describe('Overview & Energy Analytics Integration', () => {
 
       // List of anomalies section heading
       expect(screen.getByText(/Statistical Anomalies Detected in Range/i)).toBeInTheDocument();
+
+      // Default 24h range flags at least 1 anomaly and list is non-empty
+      expect(screen.queryByText(/Zero statistical anomalies detected/i)).not.toBeInTheDocument();
+      expect(screen.getByText(/[1-9]\d*\s+Flagged/i)).toBeInTheDocument();
+      expect(screen.getAllByText(/Power surged to/i).length).toBeGreaterThanOrEqual(1);
     });
 
     it('renders empty/insufficient data states without NaN anywhere', () => {
