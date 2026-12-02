@@ -18,7 +18,7 @@ export const createSimulationSlice: StateCreator<
   [],
   SimulationSlice
 > = (set) => ({
-  running: false,
+  running: true,
   speed: 1,
   seed: 4242,
   virtualTime: 1730476800000, // Fixed baseline virtual time

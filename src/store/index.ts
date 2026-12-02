@@ -69,7 +69,7 @@ export const useStore = create<RootStore>()((...a) => ({
       globalSequence: 0,
       seed,
       speed: 1,
-      running: false,
+      running: true,
       failNextCommand: false,
       failureProbability: 0.05,
       acceleratedDemo: false,
@@ -121,7 +121,7 @@ export function initializeStore(initialAnchorTime = Date.now()): void {
     failureProbability: persisted?.simulation?.failureProbability ?? 0.05,
     acceleratedDemo: persisted?.simulation?.acceleratedDemo ?? false,
     virtualTime: initialAnchorTime,
-    running: false,
+    running: true,
 
     // UI Theme
     theme: persisted?.theme ?? 'light',

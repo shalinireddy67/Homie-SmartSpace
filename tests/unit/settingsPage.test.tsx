@@ -50,6 +50,12 @@ describe('SettingsPage Component', () => {
   it('toggles simulation running state and changes speed multiplier', () => {
     render(<SettingsPage />);
 
+    // Simulation starts running by default
+    expect(useStore.getState().running).toBe(true);
+    const pauseBtn = screen.getByRole('button', { name: /Pause Simulation/i });
+    fireEvent.click(pauseBtn);
+
+    expect(useStore.getState().running).toBe(false);
     const startBtn = screen.getByRole('button', { name: /Start Simulation/i });
     fireEvent.click(startBtn);
 
