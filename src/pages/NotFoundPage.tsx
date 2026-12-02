@@ -15,7 +15,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ isInAppShell }) => {
   const location = useLocation();
   const inShell = isInAppShell ?? location.pathname.startsWith('/app');
   const targetRoute = inShell ? '/app' : '/';
-  const buttonLabel = inShell ? 'Back to dashboard' : 'Back to overview';
+  const buttonLabel = inShell ? 'Back to dashboard' : 'Back to home';
 
   return (
     <div className="min-h-[70vh] flex items-center justify-center p-4">

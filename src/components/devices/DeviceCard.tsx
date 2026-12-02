@@ -288,7 +288,7 @@ const DeviceCardComponent: React.FC<DeviceCardProps> = ({
                 {device.offlineReason || 'Device offline'}
               </p>
               <p className="text-[11px] text-red-700 dark:text-red-300 mt-0.5">
-                Controls are disabled because hardware is unreachable.
+                Controls are disabled while device is offline.
               </p>
             </div>
           </div>

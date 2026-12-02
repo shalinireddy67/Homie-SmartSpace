@@ -12,7 +12,7 @@ export const SITE_CANONICAL_HOST = 'https://homie-smartspace.vercel.app';
 
 export const ROUTE_SEO_CONFIG: Record<string, RouteSeoMeta> = {
   '/': {
-    title: 'Homie SmartSpace | Smart Home Dashboard & Telemetry Simulation',
+    title: 'Homie SmartSpace | Smart home and IoT control dashboard',
     description:
       'A responsive smart home and IoT control dashboard with room-based device control, real-time energy analytics, simulated automations, and live audit telemetry.',
     canonical: `${SITE_CANONICAL_HOST}/`,

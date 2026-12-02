@@ -173,7 +173,7 @@ describe('Navigation components and routing architecture', () => {
     }, { timeout: 20000 });
   });
 
-  it('shows public 404 with "Back to overview" button for unknown paths outside /app', async () => {
+  it('shows public 404 with "Back to home" button for unknown paths outside /app', async () => {
     render(
       <MemoryRouter initialEntries={['/completely-unknown-route']}>
         <AppRoutes />
@@ -182,7 +182,7 @@ describe('Navigation components and routing architecture', () => {
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { level: 1, name: /Page Not Found/i })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /Back to overview/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Back to home/i })).toBeInTheDocument();
     }, { timeout: 20000 });
   });
 

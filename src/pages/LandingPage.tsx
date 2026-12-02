@@ -31,7 +31,7 @@ const FEATURE_SECTIONS: FeatureSection[] = [
     title: 'Organize appliances by household living zones',
     sentences: [
       'Group smart devices across living rooms, bedrooms, kitchens, and patios with clear visual hierarchy.',
-      'Filter by category or search instantly to monitor power draw and online connection health.',
+      'Filter by category or search by name to monitor power draw and online connection health.',
       'Diagnostic indicators explain offline devices without vague warning symbols.',
     ],
     screenshotLightWebp: '/screenshots/rooms-1440-light.webp',
@@ -45,7 +45,7 @@ const FEATURE_SECTIONS: FeatureSection[] = [
     title: 'Responsive dials, sliders, and toggle switches',
     sentences: [
       'Adjust thermostat target temperatures, dim living room lighting fixtures, and toggle smart door locks with immediate visual feedback.',
-      'Every control updates its target state instantly while simulating real-world confirmation latency.',
+      'Every control updates its target state immediately while simulating confirmation latency.',
       'If simulated network delivery fails, controls roll back cleanly with a clear status notice.',
     ],
     screenshotLightWebp: '/screenshots/controls-1440-light.webp',
@@ -58,7 +58,7 @@ const FEATURE_SECTIONS: FeatureSection[] = [
     badge: 'Energy Analytics',
     title: 'Track power consumption and identify spikes',
     sentences: [
-      'Monitor instantaneous wattage and cumulative energy demand across hourly, daily, and weekly timeframes.',
+      'Monitor live wattage and cumulative energy demand across hourly, daily, and weekly timeframes.',
       'Built-in statistical analysis highlights abnormal power surges and unexpected consumption spikes with detailed markers.',
       'An accessible tabular view is available for screen readers and keyboard users.',
     ],
@@ -392,7 +392,7 @@ export const LandingPage: React.FC = () => {
               </div>
               <h3 className="font-semibold text-sm text-text">Launch the Demo</h3>
               <p className="text-xs text-text-muted leading-relaxed">
-                Start instantly with a single click. No credit card, no registration, and no external API keys required.
+                Open the dashboard with a single click. No credit card, no registration, and no external API keys required.
               </p>
             </div>
 
@@ -428,7 +428,7 @@ export const LandingPage: React.FC = () => {
               Frequently Asked Questions
             </h2>
             <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
-              Clear answers regarding hardware compatibility, simulation mechanics, and data storage.
+              Clear answers regarding sample data, simulation mechanics, and browser storage.
             </p>
           </div>
 

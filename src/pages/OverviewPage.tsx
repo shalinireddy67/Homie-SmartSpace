@@ -308,7 +308,7 @@ export const OverviewPage: React.FC = () => {
             </div>
             <div className="mt-2">
               <div className="text-2xl font-bold text-danger tabular-nums">{offlineDevices}</div>
-              <p className="text-[11px] text-text-muted mt-0.5">Unreachable hardware</p>
+              <p className="text-[11px] text-text-muted mt-0.5">Offline device</p>
             </div>
           </Card>
 

@@ -13,7 +13,7 @@ vi.mock('react-router-dom', async () => {
 });
 
 describe('NotFoundPage Component', () => {
-  it('renders 404 heading, message, and back to overview button for public 404', () => {
+  it('renders 404 heading, message, and back to home button for public 404', () => {
     render(
       <BrowserRouter>
         <NotFoundPage />
@@ -22,17 +22,17 @@ describe('NotFoundPage Component', () => {
 
     expect(screen.getByText('404 Error')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1, name: /Page Not Found/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Back to overview/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Back to home/i })).toBeInTheDocument();
   });
 
-  it('navigates to / when clicking Back to overview', () => {
+  it('navigates to / when clicking Back to home', () => {
     render(
       <BrowserRouter>
         <NotFoundPage />
       </BrowserRouter>
     );
 
-    const backBtn = screen.getByRole('button', { name: /Back to overview/i });
+    const backBtn = screen.getByRole('button', { name: /Back to home/i });
     fireEvent.click(backBtn);
 
     expect(mockNavigate).toHaveBeenCalledWith('/');
