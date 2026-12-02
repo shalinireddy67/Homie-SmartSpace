@@ -39,6 +39,8 @@ export const EventHistoryPage: React.FC = () => {
   const [selectedSeverity, setSelectedSeverity] = useState<string>('all');
   const [selectedRoomId, setSelectedRoomId] = useState<string>('all');
   const [selectedDeviceId, setSelectedDeviceId] = useState<string>('all');
+  const [startDateStr, setStartDateStr] = useState<string>('');
+  const [endDateStr, setEndDateStr] = useState<string>('');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
   const [inspectEvent, setInspectEvent] = useState<LogEvent | null>(null);
   const [copiedPayload, setCopiedPayload] = useState(false);
@@ -72,6 +74,9 @@ export const EventHistoryPage: React.FC = () => {
   const { filteredEvents, queryDurationMs } = useMemo(() => {
     const t0 = performance.now();
 
+    const parsedStart = startDateStr ? new Date(`${startDateStr}T00:00:00`).getTime() : NaN;
+    const parsedEnd = endDateStr ? new Date(`${endDateStr}T23:59:59.999`).getTime() : NaN;
+
     const activeFilter = {
       searchQuery: searchQuery.trim() || undefined,
       types: selectedType !== 'all' ? [selectedType as EventType] : undefined,
@@ -81,6 +86,8 @@ export const EventHistoryPage: React.FC = () => {
           : undefined,
       roomId: selectedRoomId !== 'all' ? selectedRoomId : undefined,
       deviceId: selectedDeviceId !== 'all' ? selectedDeviceId : undefined,
+      startDate: !isNaN(parsedStart) ? parsedStart : undefined,
+      endDate: !isNaN(parsedEnd) ? parsedEnd : undefined,
     };
 
     const filtered = filterEvents(indexedEvents, activeFilter, deviceNameMap);
@@ -98,24 +105,29 @@ export const EventHistoryPage: React.FC = () => {
     selectedSeverity,
     selectedRoomId,
     selectedDeviceId,
+    startDateStr,
+    endDateStr,
     sortOrder,
     deviceNameMap,
   ]);
 
-  // TanStack Virtualizer for 60 FPS scrolling - virtualization config kept unchanged
+  // TanStack Virtualizer for bounded DOM row rendering
   const rowVirtualizer = useVirtualizer({
     count: filteredEvents.length,
     getScrollElement: () => parentRef.current,
     estimateSize: () => 56,
     overscan: 10,
   });
+  const virtualItems = rowVirtualizer.getVirtualItems();
 
   const isAnyFilterActive =
     searchQuery.trim().length > 0 ||
     selectedType !== 'all' ||
     selectedSeverity !== 'all' ||
     selectedRoomId !== 'all' ||
-    selectedDeviceId !== 'all';
+    selectedDeviceId !== 'all' ||
+    startDateStr.length > 0 ||
+    endDateStr.length > 0;
 
   const clearAllFilters = () => {
     setSearchQuery('');
@@ -123,6 +135,8 @@ export const EventHistoryPage: React.FC = () => {
     setSelectedSeverity('all');
     setSelectedRoomId('all');
     setSelectedDeviceId('all');
+    setStartDateStr('');
+    setEndDateStr('');
   };
 
   const handleExportFiltered = () => {
@@ -196,12 +210,10 @@ export const EventHistoryPage: React.FC = () => {
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-text">Event History</h1>
-            <Badge variant="accent" size="sm">
-              TanStack Virtual 60 FPS
-            </Badge>
           </div>
-          <p className="text-sm text-text-muted mt-1">
-            Search, filter, and inspect over {events.length.toLocaleString()} simulated audit logs and telemetry events.
+          <p className="text-sm text-text-muted mt-1 tabular-nums" data-testid="virtual-rows-status">
+            Showing <strong className="text-text font-bold">{filteredEvents.length.toLocaleString()}</strong> of{' '}
+            {events.length.toLocaleString()} events, {virtualItems.length} rows rendered
           </p>
         </div>
 
@@ -286,6 +298,46 @@ export const EventHistoryPage: React.FC = () => {
             </select>
           </div>
 
+          {/* Device Filter */}
+          <div>
+            <select
+              value={selectedDeviceId}
+              onChange={(e) => setSelectedDeviceId(e.target.value)}
+              aria-label="Filter by device"
+              className="w-full px-3 py-2 min-h-[44px] lg:min-h-[36px] text-base sm:text-xs bg-surface border border-border-subtle rounded-xl text-text focus-ring"
+            >
+              <option value="all">All Devices</option>
+              {devices.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Date Range Filters */}
+          <div>
+            <input
+              type="date"
+              value={startDateStr}
+              onChange={(e) => setStartDateStr(e.target.value)}
+              aria-label="Filter from date"
+              title="From date"
+              className="w-full px-3 py-2 min-h-[44px] lg:min-h-[36px] text-base sm:text-xs bg-surface border border-border-subtle rounded-xl text-text focus-ring"
+            />
+          </div>
+
+          <div>
+            <input
+              type="date"
+              value={endDateStr}
+              onChange={(e) => setEndDateStr(e.target.value)}
+              aria-label="Filter to date"
+              title="To date"
+              className="w-full px-3 py-2 min-h-[44px] lg:min-h-[36px] text-base sm:text-xs bg-surface border border-border-subtle rounded-xl text-text focus-ring"
+            />
+          </div>
+
           {/* Sort Order with Indicator */}
           <div className="flex items-center gap-2">
             <Button
@@ -317,8 +369,7 @@ export const EventHistoryPage: React.FC = () => {
         <div className="flex items-center justify-between text-xs text-text-muted pt-2 border-t border-border-subtle flex-wrap gap-2">
           <div className="flex items-center gap-2">
             <span className="tabular-nums">
-              Showing <strong className="text-text font-bold">{filteredEvents.length.toLocaleString()}</strong> of{' '}
-              {events.length.toLocaleString()} events
+              {filteredEvents.length.toLocaleString()} matching
             </span>
             <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-accent-subtle text-[#145246] dark:text-accent font-semibold tabular-nums border border-accent/20">
               {queryDurationMs} ms
@@ -401,7 +452,7 @@ export const EventHistoryPage: React.FC = () => {
                 position: 'relative',
               }}
             >
-              {rowVirtualizer.getVirtualItems().map((virtualRow) => {
+              {virtualItems.map((virtualRow) => {
                 const event = filteredEvents[virtualRow.index];
                 if (!event) return null;
 

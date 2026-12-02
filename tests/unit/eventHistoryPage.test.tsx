@@ -56,15 +56,21 @@ describe('EventHistoryPage Component', () => {
     useStore.getState().setEvents(mockEvents);
   });
 
-  it('renders page title, 60 FPS badge, and filter toolbar', () => {
+  it('renders page title, live virtualized rows status, and filter toolbar', () => {
     render(<EventHistoryPage />);
 
     expect(screen.getByRole('heading', { level: 1, name: /Event History/i })).toBeInTheDocument();
-    expect(screen.getByText('TanStack Virtual 60 FPS')).toBeInTheDocument();
+    expect(screen.queryByText('TanStack Virtual 60 FPS')).not.toBeInTheDocument();
+    expect(screen.getByTestId('virtual-rows-status')).toHaveTextContent(
+      /Showing 3 of 3 events, 3 rows rendered/i
+    );
     expect(screen.getByPlaceholderText(/Search descriptions, devices\.\.\./i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Filter by event type/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Filter by severity/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Filter by room/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Filter by device/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Filter from date/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Filter to date/i)).toBeInTheDocument();
   });
 
   it('filters events by text query', () => {
@@ -153,5 +159,71 @@ describe('EventHistoryPage Component', () => {
 
     expect(screen.getByText('3')).toBeInTheDocument();
     expect(screen.getByText(/of 3 events/i)).toBeInTheDocument();
+  });
+
+  it('filters events by device, date range, combined device + room + severity, and clears all', () => {
+    const datedEvents: LogEvent[] = [
+      {
+        id: 'd-1',
+        timestamp: new Date('2026-11-10T10:00:00').getTime(),
+        type: 'command',
+        severity: 'warning',
+        deviceId: 'dev-light-living',
+        roomId: 'room-living',
+        description: 'Living chandelier dim warning',
+      },
+      {
+        id: 'd-2',
+        timestamp: new Date('2026-11-12T10:00:00').getTime(),
+        type: 'security',
+        severity: 'alert',
+        deviceId: 'dev-lock-front',
+        roomId: 'room-living',
+        description: 'Front door alert event',
+      },
+      {
+        id: 'd-3',
+        timestamp: new Date('2026-11-15T10:00:00').getTime(),
+        type: 'device_state',
+        severity: 'warning',
+        deviceId: 'dev-light-bed',
+        roomId: 'room-bedroom',
+        description: 'Bedroom lamp warning',
+      },
+    ];
+    useStore.getState().setEvents(datedEvents);
+
+    render(<EventHistoryPage />);
+
+    // 1. Device filter
+    const deviceSelect = screen.getByLabelText(/Filter by device/i);
+    fireEvent.change(deviceSelect, { target: { value: 'dev-lock-front' } });
+    expect(screen.getByTestId('virtual-rows-status')).toHaveTextContent(/Showing 1 of 3 events/i);
+
+    // Clear and test Date Range filter
+    fireEvent.click(screen.getByRole('button', { name: /Clear filters/i }));
+    expect(screen.getByTestId('virtual-rows-status')).toHaveTextContent(/Showing 3 of 3 events/i);
+
+    const fromInput = screen.getByLabelText(/Filter from date/i);
+    const toInput = screen.getByLabelText(/Filter to date/i);
+    fireEvent.change(fromInput, { target: { value: '2026-11-11' } });
+    fireEvent.change(toInput, { target: { value: '2026-11-13' } });
+    expect(screen.getByTestId('virtual-rows-status')).toHaveTextContent(/Showing 1 of 3 events/i);
+    expect(screen.getAllByText(/Front door alert event/i).length).toBeGreaterThanOrEqual(1);
+
+    // Clear and test combined Device + Room + Severity filter
+    fireEvent.click(screen.getByRole('button', { name: /Clear filters/i }));
+    fireEvent.change(screen.getByLabelText(/Filter by room/i), { target: { value: 'room-living' } });
+    fireEvent.change(screen.getByLabelText(/Filter by severity/i), { target: { value: 'warning' } });
+    fireEvent.change(deviceSelect, { target: { value: 'dev-light-living' } });
+    expect(screen.getByTestId('virtual-rows-status')).toHaveTextContent(/Showing 1 of 3 events/i);
+    expect(screen.getAllByText(/Living chandelier dim warning/i).length).toBeGreaterThanOrEqual(1);
+
+    // Clear filters resets all controls
+    fireEvent.click(screen.getByRole('button', { name: /Clear filters/i }));
+    expect((deviceSelect as HTMLSelectElement).value).toBe('all');
+    expect((fromInput as HTMLInputElement).value).toBe('');
+    expect((toInput as HTMLInputElement).value).toBe('');
+    expect(screen.getByTestId('virtual-rows-status')).toHaveTextContent(/Showing 3 of 3 events/i);
   });
 });
