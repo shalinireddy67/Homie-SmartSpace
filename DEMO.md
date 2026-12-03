@@ -1,7 +1,10 @@
 # Homie SmartSpace — Video Demo Script & Verification Walkthrough
 
 **Live Application URL:** [https://homie-smartspace.vercel.app](https://homie-smartspace.vercel.app)  
-**Repository:** [https://github.com/shalinireddy67/Homie-SmartSpace](https://github.com/shalinireddy67/Homie-SmartSpace)
+**Repository:** [https://github.com/shalinireddy67/Homie-SmartSpace](https://github.com/shalinireddy67/Homie-SmartSpace)  
+**Project Demo Video:** [Watch Homie SmartSpace — Full Project Demo](https://drive.google.com/file/d/1mLQkjHjUamzU7IdEvoSwbwUZBFP29dYX/view?usp=sharing)
+
+> The recorded video demonstrates the dashboard overview, room-based device controls, simulated real-time telemetry, energy analytics, automation builder and dry-run simulator, event history and notifications, and settings/responsive interface.
 
 ---
 

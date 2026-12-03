@@ -16,6 +16,7 @@ All environmental physics, sensor telemetry, device states, and power calculatio
 
 - **Live Application:** [https://homie-smartspace.vercel.app](https://homie-smartspace.vercel.app)
 - **GitHub Repository:** [https://github.com/shalinireddy67/Homie-SmartSpace](https://github.com/shalinireddy67/Homie-SmartSpace)
+- **Project Demo Video:** [Watch Homie SmartSpace — Full Project Demo](https://drive.google.com/file/d/1mLQkjHjUamzU7IdEvoSwbwUZBFP29dYX/view?usp=sharing)
 - **Demo Walkthrough Guide:** [DEMO.md](DEMO.md)
 
 ---
@@ -36,7 +37,7 @@ All environmental physics, sensor telemetry, device states, and power calculatio
 - [Screenshots & Visual Tour](#screenshots--visual-tour)
 - [SEO & Metadata](#seo--metadata)
 - [Known Limitations](#known-limitations)
-- [Demo Video & Walkthrough](#demo-video--walkthrough)
+- [Project Demo Video](#project-demo-video)
 - [License](#license)
 
 ---
@@ -66,7 +67,7 @@ Homie SmartSpace provides a self-contained frontend simulation environment:
 | **9** | Toast alerts, Notification Center unread count, mark read / mark all read & ongoing cooldown deduplication | Header Notification Drawer, Notifications (`/app/notifications`) | `tests/unit/notifications.test.ts`, `tests/unit/notificationsPage.test.tsx` |
 | **10** | Event History with 10,000+ virtualized rows, search, type/device/room/severity/date filters, sort & detail modal | Event History (`/app/events`) | `tests/unit/eventFilters.test.ts`, `tests/unit/eventHistoryPage.test.tsx` + manual check |
 | **11** | Responsive design across `375px`, `768px`, `1440px` in Light & Dark modes | `AppShell` (`src/components/layout/`), `useTheme` | `tests/unit/responsive.test.tsx`, `tests/unit/theme.test.tsx`, `tests/unit/axeLanding.test.tsx` + manual check |
-| **12** | Zero console errors, production deployment, repository & documentation | `/` and `/app/*` on `https://homie-smartspace.vercel.app` | Manual check in headless Chrome |
+| **12** | Zero console errors, production deployment, repository, documentation & demo video | `/` and `/app/*` on `https://homie-smartspace.vercel.app` and [Project Demo Video](#project-demo-video) | Manual check in headless Chrome; demo video recorded and linked |
 
 ---
 
@@ -361,9 +362,19 @@ Archived reference screenshots from earlier builds are stored in `docs/screensho
 
 ---
 
-## Demo Video & Walkthrough
+## Project Demo Video
 
-- Demo video: https://drive.google.com/file/d/1mLQkjHjUamzU7IdEvoSwbwUZBFP29dYX/view?usp=sharing
+[Watch Homie SmartSpace — Full Project Demo](https://drive.google.com/file/d/1mLQkjHjUamzU7IdEvoSwbwUZBFP29dYX/view?usp=sharing)
+
+The recorded walkthrough demonstrates the application's main features:
+- Dashboard overview
+- Room-based device controls
+- Simulated real-time telemetry
+- Energy analytics
+- Automation builder and dry-run simulator
+- Event history and notifications
+- Settings and responsive interface
+
 - Walkthrough script: **[DEMO.md](DEMO.md)**
 - Default Settings after **Reset Demo Data** (`src/store/index.ts`): Simulation `Running`, Speed `1x`, Seed `4242`, Failure Probability `5%` (`0.05`), Fail Next Command `OFF`.
 
