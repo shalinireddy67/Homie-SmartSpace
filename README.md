@@ -363,7 +363,7 @@ Archived reference screenshots from earlier builds are stored in `docs/screensho
 
 ## Demo Video & Walkthrough
 
-- Demo video: to be added
+- Demo video: https://drive.google.com/file/d/1mLQkjHjUamzU7IdEvoSwbwUZBFP29dYX/view?usp=sharing
 - Walkthrough script: **[DEMO.md](DEMO.md)**
 - Default Settings after **Reset Demo Data** (`src/store/index.ts`): Simulation `Running`, Speed `1x`, Seed `4242`, Failure Probability `5%` (`0.05`), Fail Next Command `OFF`.
 
